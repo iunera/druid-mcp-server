@@ -4,9 +4,9 @@ This folder contains the integration blueprint and configuration details for usi
 
 [Ypipe](https://ypipe.com) is an AI-powered desktop client that lets you interact with your Apache Druid cluster in natural language, running models locally and securely.
 
-## What is `druid.ypipe`?
+## What is `druid.mcpblueprint.ypipe`?
 
-The [druid.ypipe](druid.ypipe) file is a predefined **MCP Integration Blueprint** (`McpIntegrationBlueprint`). It specifies how Ypipe should configure, run, and communicate with the Druid MCP Server. It details:
+The [druid.mcpblueprint.ypipe](druid.mcpblueprint.ypipe) file is a predefined **MCP Integration Blueprint** (`McpIntegrationBlueprint`). It specifies how Ypipe should configure, run, and communicate with the Druid MCP Server. It details:
 - **Environment variables** (e.g., `DRUID_ROUTER_URL`, `DRUID_AUTH_USERNAME`, `DRUID_AUTH_PASSWORD`) needed for connection.
 - **Service specifications** to auto-build or download the server and map port options.
 - **Client schemas** to facilitate smooth communication.
@@ -26,6 +26,6 @@ This screenshot shows the configuration panel for the Apache Druid integration n
 ## How to Use
 
 1. Ensure you have **[Ypipe](https://ypipe.com)** installed.
-2. Import or reference the [druid.ypipe](druid.ypipe) blueprint in your Ypipe configuration directory.
+2. Import or reference the [druid.mcpblueprint.ypipe](druid.mcpblueprint.ypipe) blueprint in your Ypipe configuration directory.
 3. Configure your Druid connection details (such as your router URL and basic credentials) through the visual node setup in the Ypipe interface.
 4. Interact with your Druid cluster using natural language chat, tools, resources, and custom prompts!

@@ -1,5 +1,5 @@
 ---
-apiVersion: "mcp.ypipe.com/v1"
+apiVersion: "ypipe.com/v2"
 kind: "McpIntegrationBlueprint"
 metadata:
   name: "druid"
@@ -52,7 +52,7 @@ spec:
     SPRING_PROFILES_ACTIVE:
       type: "string"
       required: true
-      default: "query"
+      default: "query,health"
       description: "Comma-separated list of active Spring profiles. Options: query, ops, health, permissions"
       sensitive: false
     DRUID_MCP_SQL_SYNTAX_CORRECTION_ENABLED:

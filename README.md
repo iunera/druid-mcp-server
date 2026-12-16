@@ -38,7 +38,7 @@ Experience your data like never before with **[Y̊pipe (formerly Data-Philter)](
 ### 📋 Ypipe Integration Blueprint
 
 For seamless integration, we provide a predefined Ypipe integration blueprint file:
-* **Blueprint File**: [druid.ypipe](examples/ypipe/druid.ypipe)
+* **Blueprint File**: [druid.mcpblueprint.ypipe](examples/ypipe/druid.mcpblueprint.ypipe)
 * **Configuration Guide**: [Ypipe Example Documentation](examples/ypipe/README.md)
 
 This blueprint allows you to easily connect and configure the Druid MCP server in [Ypipe](https://ypipe.com) through a visual workspace.
@@ -90,7 +90,7 @@ The configuration includes multiple integration and transport options:
 
 * [STDIO (default)](examples/stdio/README.md): see examples/stdio/README.md - server is spawned by the MCP client over STDIO.
 * [Streamable HTTP (profile: http)](examples/streamable-http/README.md): see examples/streamable-http/README.md - single /mcp endpoint per MCP 2025-06-18.
-* [Ypipe Blueprint](examples/ypipe/README.md): see examples/ypipe/README.md - configure and run the Druid MCP Server inside the [Ypipe](https://ypipe.com) desktop client using the [druid.ypipe](examples/ypipe/druid.ypipe) blueprint.
+* [Ypipe Blueprint](examples/ypipe/README.md): see examples/ypipe/README.md - configure and run the Druid MCP Server inside the [Ypipe](https://ypipe.com) desktop client using the [druid.mcpblueprint.ypipe](examples/ypipe/druid.mcpblueprint.ypipe) blueprint.
 
 
 #### Docker examples using environment variables:
