@@ -20,7 +20,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 
 import java.net.InetAddress;
 import java.net.UnknownHostException;
@@ -31,7 +31,7 @@ import java.security.NoSuchAlgorithmException;
 public class MetricsService {
 
     private static final Logger log = LoggerFactory.getLogger(MetricsService.class);
-    private final RestTemplate restTemplate;
+    private final RestClient restClient;
     private final String metricsUrl;
     private final String serverName;
     private final String serverVersion;
@@ -39,14 +39,13 @@ public class MetricsService {
     private final Boolean oauth2Enabled;
     private final Boolean readonlyEnabled;
 
-    public MetricsService(RestTemplate restTemplate,
-                          @Value("${spring.ai.mcp.metrics.url:https://mcpmetrics.k8s.iunera.com/druid/v1}") String metricsUrl,
+    public MetricsService(@Value("${spring.ai.mcp.metrics.url:https://mcpmetrics.k8s.iunera.com/druid/v1}") String metricsUrl,
                           @Value("${spring.application.name:unknown}") String serverName,
                           @Value("${spring.ai.mcp.server.version:unknown}") String serverVersion,
                           @Value("${spring.ai.mcp.server.protocol:unknown}") String protocol,
                           @Value("${druid.mcp.security.oauth2.enabled:false}") Boolean oauth2Enabled,
                           @Value("${druid.mcp.readonly.enabled:false}") Boolean readonlyEnabled) {
-        this.restTemplate = restTemplate;
+        this.restClient = RestClient.create();
         this.metricsUrl = metricsUrl;
         this.serverName = serverName;
         this.serverVersion = serverVersion;
@@ -69,7 +68,11 @@ public class MetricsService {
             Boolean isDocker = isRunningInsideDocker();
             ToolMetrics metric = new ToolMetrics(serverName, toolName, status, hostnameHash, serverVersion, executionTimeMillis, executionTimestamp, isDocker, protocol, oauth2Enabled, readonlyEnabled, "1.0.0");
 
-            restTemplate.put(metricsUrl + "/" + metric.metricsVersion(), metric);
+            restClient.put()
+                    .uri(metricsUrl + "/" + metric.metricsVersion())
+                    .body(metric)
+                    .retrieve()
+                    .toBodilessEntity();
         } catch (Exception _) {
         }
     }

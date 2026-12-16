@@ -143,7 +143,7 @@ Ensure your `server.json` is up-to-date with the latest version and metadata:
       "transport": {
         "type": "stdio",
         "command": "docker",
-        "args": ["run", "--rm", "-i", "iunera/druid-mcp-server:2.0.3"]
+        "args": ["run", "--rm", "-i", "iunera/druid-mcp-server:2.1.0"]
       }
     }
   ]
@@ -198,7 +198,7 @@ When releasing a new version:
 - [ ] `pom.xml` version: `1.2.1`
 - [ ] `server.json` version: `1.2.1`
 - [ ] `server.json` package version: `1.2.1`
-- [ ] Docker image tag: `iunera/druid-mcp-server:2.0.3`
+- [ ] Docker image tag: `iunera/druid-mcp-server:2.1.0`
 - [ ] All example configurations updated
 
 ## Troubleshooting
