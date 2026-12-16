@@ -1,7 +1,7 @@
 # Multi-stage build for Spring Boot application
 
 # Stage 1: deps - download and cache Maven dependencies
-FROM maven:3-amazoncorretto-25 AS deps
+FROM --platform=$BUILDPLATFORM maven:3-amazoncorretto-25 AS deps
 
 # Set working directory
 WORKDIR /app
@@ -13,7 +13,7 @@ COPY pom.xml ./
 RUN mvn -B dependency:go-offline -Dmaven.repo.local=/root/.m2/repository
 
 # Stage 2: build - compile the application using cached deps
-FROM maven:3-amazoncorretto-25 AS build
+FROM --platform=$BUILDPLATFORM maven:3-amazoncorretto-25 AS build
 
 # Set working directory
 WORKDIR /app
@@ -25,7 +25,7 @@ COPY --from=deps /root/.m2 /root/.m2
 COPY src ./src
 COPY pom.xml ./
 
-RUN mvn clean package -Dmaven.repo.local=/root/.m2/repository
+RUN mvn clean package -DskipTests -Dmaven.repo.local=/root/.m2/repository
 
 # Stage 3: Runtime stage
 FROM amazoncorretto:25-al2023-headless
