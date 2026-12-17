@@ -1,5 +1,4 @@
 # Druid MCP Server
-[![Trust Score](https://archestra.ai/mcp-catalog/api/badge/quality/iunera/druid-mcp-server)](https://archestra.ai/mcp-catalog/iunera__druid-mcp-server)
 
 A comprehensive Model Context Protocol (MCP) server for Apache Druid that provides extensive tools, resources, and prompts for managing and analyzing Druid clusters.
 
@@ -633,3 +632,6 @@ Need help? Let
 ---
 
 *© 2026 [iunera](https://www.iunera.com). Licensed under the Apache License 2.0.*
+
+[![Trust Score](https://archestra.ai/mcp-catalog/api/badge/quality/iunera/druid-mcp-server)](https://archestra.ai/mcp-catalog/iunera__druid-mcp-server)
+[![mcptry](https://mcptry.com/badge/com.iunera/druid-mcp-server)](https://mcptry.com/servers/com.iunera/druid-mcp-server)
